@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumea Înarpatelor | 5 Păsări Uimitoare</title>
+    <style>
+        /* Reset & Stiluri Globale */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9fbf9;
+        }
+
+        /* Navigație Fixă */
+        navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 5%;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #2e6f40;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 20px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #555;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #2e6f40;
+        }
+
+        /* Secțiunea Erou (Hero) */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1444464666168-49d633b86797?auto=format&fit=crop&w=1920&q=80') no-repeat center center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.6);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+        }
+
+        .btn {
+            padding: 12px 30px;
+            background-color: #2e6f40;
+            color: white;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #1e4a29;
+        }
+
+        /* Secțiunile cu Păsări */
+        .bird-section {
+            padding: 100px 10%;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        /* Efectul de zigzag */
+        .bird-section:nth-child(even) {
+            flex-direction: row-reverse;
+            background-color: #f0f5f1;
+        }
+
+        .bird-image {
+            flex: 1;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .bird-image img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .bird-info {
+            flex: 1;
+        }
+
+        .bird-info h2 {
+            font-size: 2.5rem;
+            color: #2e6f40;
+            margin-bottom: 5px;
+        }
+
+        .latin-name {
+            font-style: italic;
+            color: #777;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        /* Tabelul cu Info Rapide */
+        .specs-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+        }
+
+        .specs-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .specs-table td:first-child {
+            font-weight: bold;
+            color: #444;
+            width: 35%;
+        }
+
+        .bird-description {
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* Caseta cu curiozități */
+        .fun-fact {
+            background-color: #eaf2eb;
+            border-left: 5px solid #2e6f40;
+            padding: 15px;
+            border-radius: 0 10px 10px 0;
+            font-style: italic;
+        }
+
+        /* Subsol (Footer) */
+        footer {
+            background-color: #222;
+            color: #fff;
+            text-align: center;
+            padding: 40px 20px;
+            margin-top: 50px;
+        }
+
+        /* Adaptare pentru dispozitive mobile */
+        @media (max-width: 768px) {
+            navbar {
+                flex-direction: column;
+                padding: 10px;
+            }
+            .nav-links {
+                margin-top: 10px;
+            }
+            .nav-links li {
+                margin: 0 10px;
+            }
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            .bird-section, .bird-section:nth-child(even) {
+                flex-direction: column;
+                padding: 60px 5%;
+                gap: 30px;
+            }
+            .bird-image img {
+                height: 250px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Meniu de Navigație -->
+    <navbar>
+        <div class="logo">Lumea Înarpatelor</div>
+        <ul class="nav-links">
+            <li><a href="#colibri">Colibri</a></li>
+            <li><a href="#bufnita">Bufnița</a></li>
+            <li><a href="#pescarus">Pescărușul</a></li>
+            <li><a href="#condor">Condorul</a></li>
+            <li><a href="#flamingo">Flamingo</a></li>
+        </ul>
+    </navbar>
+
+    <!-- Secțiunea Hero -->
+    <section class="hero">
+        <h1>Explorează Lumea Păsărilor</h1>
+        <p>O incursiune rapidă în viața a 5 specii extraordinare care domină cerul, pământul și apele planetei noastre.</p>
+        <a href="#colibri" class="btn">Începe Călătoria</a>
+    </section>
+
+    <!-- Pasărea 1 -->
+    <section id="colibri" class="bird-section">
+        <div class="bird-image">
+            <img src="https://images.unsplash.com/photo-1552410260-0fd9b577afa6?auto=format&fit=crop&w=800&q=80" alt="Pasărea Colibri">
+        </div>
+        <div class="bird-info">
+            <h2>Pasărea Colibri</h2>
+            <span class="latin-name">Trochilidae</span>
+            <table class="specs-table">
+                <tr><td>Habitat:</td><td>Americile (în special zone tropicale)</td></tr>
+                <tr><td>Dimensiune:</td><td>7 - 13 cm</td></tr>
+                <tr><td>Hrană:</td><td>Nectarul florilor, insecte mici</td></tr>
+            </table>
+            <p class="bird-description">Colibri sunt printre cele mai mici păsări din lume și singurele capabile să zboare înapoi sau să rămână complet suspendate în aer în timpul zborului.</p>
+            <div class="fun-fact">
+                <strong>Curiozitate:</strong> Inima unui colibri poate bate de până la 1.200 de ori pe minut în timpul zborului!
+            </div>
+        </div>
+    </section>
+
+    <!-- Pasărea 2 -->
+    <section id="bufnita" class="bird-section">
+        <div class="bird-image">
+            <img src="https://images.unsplash.com/photo-1509248961158-e54f6934749c?auto=format&fit=crop&w=800&q=80" alt="Bufnița Polară">
+        </div>
+        <div class="bird-info">
+            <h2>Bufnița Polară</h2>
+            <span class="latin-name">Bubo scandiacus</span>
+            <table class="specs-table">
+                <tr><td>Habitat:</td><td>Regiunile arctice din tundra</td></tr>
+                <tr><td>Dimensiune:</td><td>Anvergura aripilor de până la 1.5 metri</td></tr>
+                <tr><td>Hrană:</td><td>Lemingi, rozătoare, păsări mici</td></tr>
+            </table>
+            <p class="bird-description">O pasăre de pradă maiestuoasă, perfect adaptată la frigul extrem. Penajul său alb îi oferă camuflajul perfect în zăpadă pentru a vâna eficient.</p>
+            <div class="fun-fact">
+                <strong>Curiozitate:</strong> Spre deosebire de majoritatea bufnițelor care sunt nocturne, bufnița polară vânează adesea ziua, profitând de zilele lungi din Arctica.
+            </div>
+        </div>
+    </section>
+
+    <!-- Pasărea 3 -->
+    <section id="pescarus" class="bird-section">
+        <div class="bird-image">
+            <img src="https://images.unsplash.com/photo-1470114716159-e9770171b241?auto=format&fit=crop&w=800&q=80" alt="Pescărușul Albastru">
+        </div>
+        <div class="bird-info">
+            <h2>Pescărușul Albastru</h2>
+            <span class="latin-name">Alcedo atthis</span>
+            <table class="specs-table">
+                <tr><td>Habitat:</td><td>Pe lângă râuri, lacuri și ape curate</td></tr>
+                <tr><td>Dimensiune:</td><td>16 - 17 cm</td></tr>
+                <tr><td>Hrană:</td><td>Pești mici, insecte acvatice</td></tr>
+            </table>
+            <p class="bird-description">Cunoscut și ca „Alcedo”, acest vânător mic are un penaj de un albastru-cobalt stralucitor. Este un pescar desăvârșit, plonjând în viteză direct în apă după pradă.</p>
+            <div class="fun-fact">
+                <strong>Curiozitate:</strong> Când plonjează, o a treia pleoapă transparentă îi acoperă ochii, funcționând ca niște ochelari de scufundări.
+            </div>
+        </div>
+    </section>
+
+    <!-- Pasărea 4 -->
+    <section id="condor" class="bird-section">
+        <div class="bird-image">
+            <img src="https://images.unsplash.com/photo-1616422285623-13ff0162193c?auto=format&fit=crop&w=800&q=80" alt="Condorul Andin">
+        </div>
+        <div class="bird-info">
+            <h2>Condorul Andin</h2>
+            <span class="latin-name">Vultur gryphus</span>
+            <table class="specs-table">
+                <tr><td>Habitat:</td><td>Munții Alpi, în special în Anzi</td></tr>
+                <tr><td>Dimensiune:</td><td>Anvergura aripilor de până la 3.3 metri</td></tr>
+                <tr><td>Hrană:</td><td>Necrofag (stârvuri)</td></tr>
+            </table>
+            <p class="bird-description">Este una dintre cele mai mari păsări zburătoare din lume. Folosește curenții de aer cald pentru a plana ore în șir fără să dea din aripi, căutând hrană pe crestele munților.</p>
+            <div class="fun-fact">
+                <strong>Curiozitate:</strong> Datorită tehnicii lor incredibile de planare, pot parcurge peste 160 km fără să bată o singură dată din aripi.
+            </div>
+        </div>
+    </section>
+
+    <!-- Pasărea 5 -->
+    <section id="flamingo" class="bird-section">
+        <div class="bird-image">
+            <img src="https://images.unsplash.com/photo-1511117495817-2692cb364d46?auto=format&fit=crop&w=800&q=80" alt="Pasărea Flamingo">
+        </div>
+        <div class="bird-info">
+            <h2>Flamingo Roz</h2>
+            <span class="latin-name">Phoenicopterus roseus</span>
+            <table class="specs-table">
+                <tr><td>Habitat:</td><td>Lacuri sărate, lagune și zone mlăștinoase</td></tr>
+                <tr><td>Dimensiune:</td><td>1.1 - 1.5 metri înălțime</td></tr>
+                <tr><td>Hrană:</td><td>Alge, creveți, crustacee mici</td></tr>
+            </table>
+            <p class="bird-description">Păsări extrem de sociale, faimoase pentru culoarea lor roz intens și obiceiul de a sta într-un singur picior pentru a-și conserva căldura corporală.</p>
+            <div class="fun-fact">
+                <strong>Curiozitate:</strong> Păsările Flamingo se nasc de fapt gri! Culoarea roz provine din pigmenții carotenoizi din hrana lor (alge și creveți).
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Lumea Înarpatelor. Creat cu pasiune pentru natură.</p>
+    </footer>
+
+</body>
+</html>
